@@ -1,44 +1,50 @@
 import { motion } from "framer-motion";
-import { CheckCircle2, Zap, TrendingUp, Users, Receipt, Clock } from "lucide-react";
 
 const HighlightStrip = () => {
-  const highlights = [
-    { icon: Zap, text: "Task Automation" },
-    { icon: Receipt, text: "Expense Tracking" },
-    { icon: CheckCircle2, text: "AI Invoicing" },
-    { icon: Clock, text: "Attendance Sync" },
-    { icon: TrendingUp, text: "Analytics" },
-    { icon: Users, text: "Team Management" },
+  const featuredLogos = [
+    { name: "WORLD", style: "text-gray-400 font-bold uppercase text-xl" },
+    { name: "techgraph!", style: "text-black font-bold lowercase text-xl" },
+    { name: "Business Today", style: "text-black font-bold text-xl" },
+    { name: "Business Standard", style: "text-gray-700 font-medium text-xl" },
+    { name: "THE ECONOMIC TIMES", style: "text-gray-700 font-medium uppercase text-xl" },
+    { name: "The Print", style: "text-black font-bold text-xl" },
+    { name: "Entrepreneur", style: "text-gray-700 font-medium text-xl" },
   ];
 
   // Duplicate for seamless loop
-  const duplicatedHighlights = [...highlights, ...highlights];
+  const duplicatedLogos = [...featuredLogos, ...featuredLogos];
 
   return (
-    <section className="py-12 border-y border-border bg-secondary/30 overflow-hidden">
-      <div className="relative">
+    <section className="py-16 bg-white overflow-hidden">
+      <div className="container mx-auto px-6 lg:px-20">
+        <div className="text-center mb-8">
+        <h2 className="text-gray-800 font-bold uppercase tracking-wider text-sm">
+          FEATURED IN
+        </h2>
+        </div>
+        
+        <div className="relative">
         <motion.div
-          animate={{ x: [0, -50 * highlights.length] }}
+          animate={{ x: [0, -50 * featuredLogos.length] }}
           transition={{
-            duration: 20,
+            duration: 30,
             repeat: Infinity,
             ease: "linear",
           }}
-          className="flex gap-12"
+          className="flex gap-16 items-center"
         >
-          {duplicatedHighlights.map((item, index) => (
+          {duplicatedLogos.map((logo, index) => (
             <div
               key={index}
-              className="flex items-center gap-3 whitespace-nowrap"
+              className="flex-shrink-0 whitespace-nowrap"
             >
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                <item.icon className="text-primary" size={20} />
-              </div>
-              <span className="text-lg font-medium">{item.text}</span>
-              <span className="text-primary mx-6">•</span>
+              <span className={logo.style}>
+                {logo.name}
+              </span>
             </div>
           ))}
         </motion.div>
+        </div>
       </div>
     </section>
   );

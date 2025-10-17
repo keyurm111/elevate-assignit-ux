@@ -2,101 +2,79 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { useState } from "react";
 import { Link } from "react-router-dom";
 
 const Pricing = () => {
-  const [isAnnual, setIsAnnual] = useState(false);
 
   const plans = [
     {
-      name: "Starter",
-      price: isAnnual ? "$29" : "$39",
-      period: isAnnual ? "/month/year" : "/month",
+      name: "Standard",
+      price: "$1000",
+      period: "",
       description: "Perfect for small teams getting started",
       features: [
-        "Up to 10 team members",
-        "Basic task management",
-        "Expense tracking",
-        "Email support",
-        "5GB storage",
+        "Task Management",
+        "Attendance",
+        "Expense Management",
+        "User Management",
+        "Document Vault",
+        "Mobile Support",
       ],
-      popular: false,
     },
     {
-      name: "Pro",
-      price: isAnnual ? "$79" : "$99",
-      period: isAnnual ? "/month/year" : "/month",
+      name: "Premium",
+      price: "$1500",
+      period: "",
       description: "For growing teams with advanced needs",
       features: [
-        "Up to 50 team members",
-        "Advanced AI features",
-        "Custom integrations",
-        "Priority support",
-        "50GB storage",
-        "Advanced analytics",
+        "Task Management",
+        "Attendance",
+        "Expense Management",
+        "User Management",
+        "Document Vault",
+        "Mobile Support",
+        "AI Support",
+        "Portfolio Editable Website",
       ],
-      popular: true,
     },
     {
-      name: "Enterprise",
-      price: "Custom",
+      name: "Custom",
+      price: "Book a Call",
       period: "",
       description: "Tailored solutions for large organizations",
       features: [
-        "Unlimited team members",
-        "White-label solution",
-        "Dedicated account manager",
-        "Custom AI training",
-        "Unlimited storage",
-        "SLA guarantee",
-        "On-premise deployment",
+        "Task Management",
+        "Attendance",
+        "Expense Management",
+        "User Management",
+        "Document Vault",
+        "Mobile Support",
+        "AI Support",
+        "Portfolio Editable Website",
+        "Features according to client",
       ],
-      popular: false,
     },
   ];
 
   return (
-    <section className="py-24 gradient-glow">
-      <div className="container mx-auto px-4">
+    <section className="py-16 bg-background">
+      <div className="container mx-auto px-6 lg:px-20">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+          <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
             Simple,{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent text-5xl md:text-7xl font-light italic" style={{ fontFamily: 'Playfair Display, serif' }}>
               Transparent Pricing
             </span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
             Choose the perfect plan for your team
           </p>
-
-          {/* Billing Toggle */}
-          <div className="flex items-center justify-center gap-4 mb-12">
-            <span className={`text-sm font-medium ${!isAnnual ? "text-foreground" : "text-muted-foreground"}`}>
-              Monthly
-            </span>
-            <button
-              onClick={() => setIsAnnual(!isAnnual)}
-              className={`relative w-14 h-7 rounded-full transition-colors ${
-                isAnnual ? "bg-primary" : "bg-muted"
-              }`}
-            >
-              <motion.div
-                animate={{ x: isAnnual ? 28 : 4 }}
-                transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                className="absolute top-1 w-5 h-5 bg-white rounded-full shadow-md"
-              />
-            </button>
-            <span className={`text-sm font-medium ${isAnnual ? "text-foreground" : "text-muted-foreground"}`}>
-              Annually <span className="text-primary">(Save 25%)</span>
-            </span>
-          </div>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -107,40 +85,39 @@ const Pricing = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ scale: 1.05 }}
-              className={`relative ${plan.popular ? "z-10" : ""}`}
+              whileHover={{ scale: 1.02 }}
+              className={index === 1 ? "transform scale-110 z-10" : ""}
             >
-              {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 gradient-accent rounded-full text-white text-sm font-medium">
-                  Most Popular
-                </div>
-              )}
               <Card
-                className={`p-8 h-full flex flex-col glass ${
-                  plan.popular ? "border-2 border-primary shadow-xl glow-blue" : "border border-border shadow-glass"
+                className={`p-6 h-full flex flex-col backdrop-blur-xl border shadow-lg hover:shadow-xl transition-all duration-300 ${
+                  index === 1 
+                    ? "bg-gradient-to-br from-blue-50 to-blue-100 border-blue-300 shadow-blue-200/50" 
+                    : "bg-white/80 border-white/20 border-border"
                 }`}
               >
-                <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
-                <p className="text-muted-foreground mb-6">{plan.description}</p>
+                <h3 className="text-xl font-bold mb-2 text-foreground">{plan.name}</h3>
+                <p className="text-muted-foreground mb-4 text-sm">{plan.description}</p>
                 <div className="mb-6">
-                  <span className="text-4xl font-bold">{plan.price}</span>
-                  <span className="text-muted-foreground">{plan.period}</span>
+                  <span className="text-3xl font-bold text-foreground">{plan.price}</span>
+                  <span className="text-muted-foreground text-base">{plan.period}</span>
                 </div>
-                <ul className="space-y-3 mb-8 flex-grow">
+                <ul className="space-y-3 mb-6 flex-grow">
                   {plan.features.map((feature, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <Check className="text-primary shrink-0 mt-0.5" size={20} />
-                      <span className="text-sm">{feature}</span>
+                      <Check className="text-primary shrink-0 mt-0.5" size={16} />
+                      <span className="text-xs text-muted-foreground">{feature}</span>
                     </li>
                   ))}
                 </ul>
                 <Link to="/demo">
                   <Button
-                    variant={plan.popular ? "hero" : "outline"}
-                    className="w-full"
-                    size="lg"
+                    className={`w-full py-2 text-sm font-semibold rounded-xl transition-all duration-300 ${
+                      index === 1
+                        ? "bg-gradient-to-r from-primary to-accent text-white hover:shadow-lg hover:scale-105"
+                        : "bg-white text-foreground border-2 border-border hover:border-primary/30 hover:bg-primary/5"
+                    }`}
                   >
-                    Get Started
+                    {plan.name === "Custom" ? "Book a Call" : "Get Started"}
                   </Button>
                 </Link>
               </Card>
